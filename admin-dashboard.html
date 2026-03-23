@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidora | Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="Bidora home">
+        <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav">
+        <ul class="nav-list">
+          <li class="nav-item-dropdown">
+            <button class="nav-parent" type="button">Home <span class="caret">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-item-dropdown">
+            <button class="nav-parent" type="button">Dashboard <span class="caret">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="user-dashboard.html">User Dashboard</a></li>
+              <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="nav-login-btn" href="login.html">Login</a>
+        <button id="dir-toggle" class="dir-toggle-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-shell container" style="padding-top: 1rem;">
+    <aside class="dashboard-nav card" style="color: #fff;">
+      <h3>Admin Panel</h3>
+      <a class="active" href="admin-dashboard.html">Overview</a>
+      <a href="#">Manage Listings</a>
+      <a href="#">Users</a>
+      <a href="#">Disputes</a>
+      <a href="#">Payments</a>
+      <a href="dashboard.html">Switch Dashboard</a>
+    </aside>
+
+    <section class="dashboard-main">
+      <h1>Admin Dashboard</h1>
+      <div class="grid-4">
+        <article class="dashboard-card">
+          <h3>Total Listings</h3>
+          <p class="price">1,248</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Live Auctions</h3>
+          <p class="price">312</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Pending Reviews</h3>
+          <p class="price">37</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Flagged Users</h3>
+          <p class="price">9</p>
+        </article>
+      </div>
+
+      <div class="dashboard-card" style="margin-top: 1rem;">
+        <h3>Moderation Queue</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Listing</th>
+                <th>Seller</th>
+                <th>Issue</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Classic Sedan 1972</td>
+                <td>vintagegarage</td>
+                <td>Ownership proof pending</td>
+                <td><span class="tag-warning">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Gold Coin Lot</td>
+                <td>collectorstreet</td>
+                <td>Pricing anomaly detected</td>
+                <td><span class="tag-danger">High</span></td>
+              </tr>
+              <tr>
+                <td>Signed Memorabilia</td>
+                <td>authshop</td>
+                <td>Image rights confirmation</td>
+                <td><span class="tag-info">Low</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

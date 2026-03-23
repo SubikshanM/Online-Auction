@@ -1,0 +1,23 @@
+<svg width="220" height="56" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="5" y1="5" x2="51" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2EC4FF"/>
+      <stop offset="1" stop-color="#FF8F1F"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="66" y1="12" x2="214" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F7FF"/>
+      <stop offset="1" stop-color="#BFD2F7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="52" height="52" rx="14" fill="#0B1730" stroke="url(#g1)" stroke-width="2.5"/>
+  <path d="M13 36L18.8 17.5H25.2L31 36H26.2L25.1 32.1H18.9L17.8 36H13ZM19.9 28.1H24.1L22 20.8L19.9 28.1Z" fill="#EAF2FF"/>
+  <path d="M31.8 36V17.5H36.2V24.8L43.1 17.5H48.6L41.1 25.4L49 36H43.4L37.9 28.2L36.2 30V36H31.8Z" fill="#EAF2FF"/>
+
+  <path d="M67.9 41V14.2H77.4C83.9 14.2 88.1 17.6 88.1 22.8C88.1 26.4 86.2 29 82.7 30.2L88.9 41H83.7L78.2 31.1H72.6V41H67.9ZM72.6 27.2H77.2C80.7 27.2 83.2 25.8 83.2 22.8C83.2 19.7 80.7 18.2 77.2 18.2H72.6V27.2Z" fill="url(#g2)"/>
+  <path d="M92.1 41V14.2H107.9V18.3H96.8V25.4H106.9V29.4H96.8V36.9H108.3V41H92.1Z" fill="url(#g2)"/>
+  <path d="M112.3 41V14.2H122.2C130.4 14.2 135.3 19.5 135.3 27.6C135.3 35.7 130.4 41 122.2 41H112.3ZM117 36.8H121.9C127.2 36.8 130.4 33.2 130.4 27.6C130.4 22 127.2 18.4 121.9 18.4H117V36.8Z" fill="url(#g2)"/>
+  <path d="M139.3 41V14.2H144V41H139.3Z" fill="url(#g2)"/>
+  <path d="M148.4 41L156.9 14.2H162.3L170.8 41H165.8L164 35H155.2L153.4 41H148.4ZM156.3 31H162.9L159.6 20L156.3 31Z" fill="url(#g2)"/>
+  <circle cx="208.5" cy="27.7" r="4.6" fill="#FF8F1F"/>
+</svg>

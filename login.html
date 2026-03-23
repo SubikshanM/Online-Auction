@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidora | Login</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <button id="dir-toggle" class="dir-toggle-btn auth-dir-toggle" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
+
+  <main class="auth-main">
+    <section class="auth-card card fade-up" aria-label="Login form">
+      <a class="auth-brand" href="index.html" aria-label="Bidora home">
+        <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
+      </a>
+      <p class="auth-subtitle">Welcome back! Please login to your account</p>
+
+      <form class="auth-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="auth-meta">
+          <label class="auth-check" for="remember-me">
+            <input id="remember-me" type="checkbox">
+            <span>Remember me</span>
+          </label>
+          <a class="auth-link" href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn btn-primary auth-submit" type="submit">Login</button>
+      </form>
+
+      <div class="auth-separator"><span>OR</span></div>
+
+      <div class="auth-social-list">
+        <a class="auth-social-btn" href="#" role="button" aria-label="Continue with Google">
+          <span class="auth-social-icon">G</span>
+          <span>Continue with Google</span>
+        </a>
+        <a class="auth-social-btn" href="#" role="button" aria-label="Continue with Facebook">
+          <span class="auth-social-icon">f</span>
+          <span>Continue with Facebook</span>
+        </a>
+      </div>
+
+      <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

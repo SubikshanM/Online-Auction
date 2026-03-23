@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidora | User Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="Bidora home">
+        <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav">
+        <ul class="nav-list">
+          <li class="nav-item-dropdown">
+            <button class="nav-parent" type="button">Home <span class="caret">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-item-dropdown">
+            <button class="nav-parent" type="button">Dashboard <span class="caret">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="user-dashboard.html">User Dashboard</a></li>
+              <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="nav-login-btn" href="login.html">Login</a>
+        <button id="dir-toggle" class="dir-toggle-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-shell container" style="padding-top: 1rem;">
+    <aside class="dashboard-nav card" style="color: #fff;">
+      <h3>User Panel</h3>
+      <a class="active" href="user-dashboard.html">Overview</a>
+      <a href="#">My Bids</a>
+      <a href="#">Watchlist</a>
+      <a href="#">Won Items</a>
+      <a href="#">Payments</a>
+      <a href="dashboard.html">Switch Dashboard</a>
+    </aside>
+
+    <section class="dashboard-main">
+      <h1>User Dashboard</h1>
+      <div class="grid-3">
+        <article class="dashboard-card">
+          <h3>Active Bids</h3>
+          <p class="price">12</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Watchlist</h3>
+          <p class="price">28 Items</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Won Auctions</h3>
+          <p class="price">5</p>
+        </article>
+      </div>
+
+      <div class="dashboard-card" style="margin-top: 1rem;">
+        <h3>Recent Bidding Activity</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Your Bid</th>
+                <th>Status</th>
+                <th>Time Left</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rolex Vintage 1968</td>
+                <td>$4,100</td>
+                <td><span class="tag-success">Highest</span></td>
+                <td>2h 11m</td>
+              </tr>
+              <tr>
+                <td>Modern Sculpture Set</td>
+                <td>$980</td>
+                <td><span class="tag-warning">Outbid</span></td>
+                <td>8h 44m</td>
+              </tr>
+              <tr>
+                <td>Collector Sneakers</td>
+                <td>$620</td>
+                <td><span class="tag-info">Watching</span></td>
+                <td>1d 3h</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

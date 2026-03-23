@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidora | Register</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <button id="dir-toggle" class="dir-toggle-btn auth-dir-toggle" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
+
+  <main class="auth-main">
+    <section class="auth-card card fade-up" aria-label="Register form">
+      <a class="auth-brand" href="index.html" aria-label="Bidora home">
+        <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
+      </a>
+      <p class="auth-subtitle">Create your account and join the elite</p>
+
+      <form class="auth-form">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input id="fullname" type="text" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="(555) 123-4567" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input id="confirm-password" type="password" placeholder="Confirm your password" required>
+        </div>
+
+        <label class="auth-check auth-check-inline" for="agree-terms">
+          <input id="agree-terms" type="checkbox" required>
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+
+        <button class="btn btn-primary auth-submit" type="submit">Create Account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
