@@ -6,110 +6,432 @@
   <title>Bidora | User Dashboard</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="logo" href="index.html" aria-label="Bidora home">
+<body class="user-shell-page">
+  <div class="user-app">
+    <aside id="user-sidebar" class="user-sidebar">
+      <a class="user-brand" href="index.html" aria-label="Bidora home">
         <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav">
-        <ul class="nav-list">
-          <li class="nav-item-dropdown">
-            <button class="nav-parent" type="button">Home <span class="caret">▾</span></button>
-            <ul class="dropdown-menu">
-              <li><a href="index.html">Home 1</a></li>
-              <li><a href="home2.html">Home 2</a></li>
-            </ul>
-          </li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li class="nav-item-dropdown">
-            <button class="nav-parent" type="button">Dashboard <span class="caret">▾</span></button>
-            <ul class="dropdown-menu">
-              <li><a href="user-dashboard.html">User Dashboard</a></li>
-              <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
-            </ul>
-          </li>
-        </ul>
+
+      <nav class="user-side-nav" aria-label="User dashboard sections">
+        <p class="user-nav-label">Overview</p>
+        <button class="user-nav-link active" type="button" data-target="user-overview">Dashboard</button>
+        <button class="user-nav-link" type="button" data-target="user-orders">My Orders</button>
+        <button class="user-nav-link" type="button" data-target="user-wishlist">Wishlist</button>
+
+        <p class="user-nav-label">Account</p>
+        <button class="user-nav-link" type="button" data-target="user-profile">Profile Settings</button>
+        <button class="user-nav-link" type="button" data-target="user-payments">Payment Methods</button>
+        <button class="user-nav-link" type="button" data-target="user-addresses">Addresses</button>
+        <button class="user-nav-link" type="button" data-target="user-loyalty">Elite Loyalty</button>
+
+        <p class="user-nav-label">Support</p>
+        <button class="user-nav-link" type="button" data-target="user-help">Help Center</button>
+        <a class="user-nav-link user-nav-logout" href="index.html">Logout</a>
       </nav>
-      <div class="header-tools">
-        <a class="nav-login-btn" href="login.html">Login</a>
-        <button id="dir-toggle" class="dir-toggle-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="dashboard-shell container" style="padding-top: 1rem;">
-    <aside class="dashboard-nav card" style="color: #fff;">
-      <h3>User Panel</h3>
-      <a class="active" href="user-dashboard.html">Overview</a>
-      <a href="#">My Bids</a>
-      <a href="#">Watchlist</a>
-      <a href="#">Won Items</a>
-      <a href="#">Payments</a>
-      <a href="dashboard.html">Switch Dashboard</a>
-    </aside>
-
-    <section class="dashboard-main">
-      <h1>User Dashboard</h1>
-      <div class="grid-3">
-        <article class="dashboard-card">
-          <h3>Active Bids</h3>
-          <p class="price">12</p>
-        </article>
-        <article class="dashboard-card">
-          <h3>Watchlist</h3>
-          <p class="price">28 Items</p>
-        </article>
-        <article class="dashboard-card">
-          <h3>Won Auctions</h3>
-          <p class="price">5</p>
-        </article>
-      </div>
-
-      <div class="dashboard-card" style="margin-top: 1rem;">
-        <h3>Recent Bidding Activity</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Your Bid</th>
-                <th>Status</th>
-                <th>Time Left</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Rolex Vintage 1968</td>
-                <td>$4,100</td>
-                <td><span class="tag-success">Highest</span></td>
-                <td>2h 11m</td>
-              </tr>
-              <tr>
-                <td>Modern Sculpture Set</td>
-                <td>$980</td>
-                <td><span class="tag-warning">Outbid</span></td>
-                <td>8h 44m</td>
-              </tr>
-              <tr>
-                <td>Collector Sneakers</td>
-                <td>$620</td>
-                <td><span class="tag-info">Watching</span></td>
-                <td>1d 3h</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="user-sidebar-bottom">
+        <div class="user-side-tools">
+          <button id="theme-toggle" class="user-icon-btn" type="button" aria-label="Toggle dark and light theme" title="Switch theme">◐</button>
+          <button id="dir-toggle" class="user-icon-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
         </div>
       </div>
-    </section>
-  </main>
+    </aside>
+
+    <main class="user-content">
+      <header class="user-topbar">
+        <button id="user-menu-toggle" class="user-menu-toggle" type="button" aria-label="Toggle user sidebar" aria-controls="user-sidebar" aria-expanded="false">☰</button>
+        <div>
+          <h1 id="user-section-title">Welcome Back, Alex!</h1>
+          <p id="user-section-subtitle">Here is what is happening with your account today.</p>
+        </div>
+        <span class="user-avatar" aria-hidden="true">AC</span>
+      </header>
+
+      <section class="user-section active" id="user-overview" data-title="Welcome Back, Alex!" data-subtitle="Here is what is happening with your account today.">
+        <div class="user-kpi-grid">
+          <article class="user-kpi-card">
+            <h3>Total Orders</h3>
+            <p>24</p>
+            <span class="trend-up">+2 this month</span>
+          </article>
+          <article class="user-kpi-card">
+            <h3>Wishlist Items</h3>
+            <p>12</p>
+            <span>Just waiting for you</span>
+          </article>
+          <article class="user-kpi-card">
+            <h3>Bidora Points</h3>
+            <p>4,250</p>
+            <span class="trend-up">+450 from last order</span>
+          </article>
+          <article class="user-kpi-card highlight">
+            <h3>Next Reward</h3>
+            <p>$50 Voucher</p>
+            <span>750 points away</span>
+          </article>
+        </div>
+
+        <div class="user-grid-2">
+          <article class="user-panel">
+            <div class="user-panel-head">
+              <h3>Spending Overview</h3>
+              <span class="user-chip">Last 6 Months</span>
+            </div>
+            <div class="user-month-bars" role="img" aria-label="Monthly spending bars">
+              <div class="month-bar"><i style="height:52%"></i><span>Sep</span></div>
+              <div class="month-bar"><i style="height:60%"></i><span>Oct</span></div>
+              <div class="month-bar"><i style="height:56%"></i><span>Nov</span></div>
+              <div class="month-bar"><i style="height:66%"></i><span>Dec</span></div>
+              <div class="month-bar"><i style="height:72%"></i><span>Jan</span></div>
+              <div class="month-bar"><i style="height:68%"></i><span>Feb</span></div>
+            </div>
+          </article>
+
+          <article class="user-panel user-status-panel">
+            <div class="user-panel-head">
+              <h3>Elite Status</h3>
+              <span class="user-chip">Gold Tier</span>
+            </div>
+            <p class="user-status-title">Gold Member</p>
+            <div class="user-progress-row">
+              <span>Current: Gold</span>
+              <span>Next: Platinum</span>
+            </div>
+            <div class="user-progress"><i style="width:82%"></i></div>
+            <p class="user-muted">You need 750 more points to reach Platinum tier.</p>
+          </article>
+        </div>
+
+        <div class="user-grid-2">
+          <article class="user-panel">
+            <h3>Top Categories</h3>
+            <div class="user-category-wrap">
+              <div class="user-pie" aria-hidden="true"></div>
+              <div class="user-legend">
+                <p><i class="dot-a"></i>Luxury Watches (45%)</p>
+                <p><i class="dot-b"></i>Fine Art (30%)</p>
+                <p><i class="dot-c"></i>Classic Cars (25%)</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="user-panel">
+            <div class="user-panel-head">
+              <h3>Weekly Activity</h3>
+              <span class="user-chip">+15%</span>
+            </div>
+            <div class="user-week-bars" role="img" aria-label="Weekly activity bars">
+              <div class="week-bar"><i style="height:48%"></i><span>Mon</span></div>
+              <div class="week-bar"><i style="height:63%"></i><span>Tue</span></div>
+              <div class="week-bar"><i style="height:38%"></i><span>Wed</span></div>
+              <div class="week-bar"><i style="height:79%"></i><span>Thu</span></div>
+              <div class="week-bar"><i style="height:55%"></i><span>Fri</span></div>
+              <div class="week-bar"><i style="height:82%"></i><span>Sat</span></div>
+              <div class="week-bar"><i style="height:76%"></i><span>Sun</span></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="user-panel">
+          <div class="user-panel-head">
+            <h3>Recent Orders</h3>
+            <button class="admin-outline-btn" type="button">View All</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-9055</td>
+                  <td>Mar 05, 2026</td>
+                  <td>Compression Gloves</td>
+                  <td>$45.00</td>
+                  <td><span class="tag-warning">Processing</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-9021</td>
+                  <td>Feb 28, 2026</td>
+                  <td>Rolex Vintage 1968</td>
+                  <td>$189.00</td>
+                  <td><span class="tag-success">Delivered</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="user-section" id="user-orders" data-title="My Orders" data-subtitle="Track, manage, and review your purchases.">
+        <div class="user-kpi-grid compact">
+          <article class="user-kpi-card"><h3>In Transit</h3><p>2</p></article>
+          <article class="user-kpi-card"><h3>Delivered</h3><p class="ok">18</p></article>
+          <article class="user-kpi-card"><h3>Returns</h3><p class="bad">1</p></article>
+        </div>
+
+        <article class="user-panel">
+          <div class="user-panel-head">
+            <h3>On-Time Delivery Rate</h3>
+            <strong>95%</strong>
+          </div>
+          <div class="user-progress"><i style="width:95%"></i></div>
+        </article>
+
+        <article class="user-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-9055</td>
+                  <td>Mar 05, 2026</td>
+                  <td>Compression Gloves</td>
+                  <td>$45.00</td>
+                  <td>Visa ending 4242</td>
+                  <td><span class="tag-warning">Processing</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-9021</td>
+                  <td>Feb 28, 2026</td>
+                  <td>Rolex Vintage 1968</td>
+                  <td>$189.00</td>
+                  <td>Mastercard 1234</td>
+                  <td><span class="tag-success">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-8711</td>
+                  <td>Jan 10, 2026</td>
+                  <td>SpeedForce Sneakers</td>
+                  <td>$145.00</td>
+                  <td>PayPal</td>
+                  <td><span class="tag-danger">Cancelled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="user-section" id="user-wishlist" data-title="Wishlist" data-subtitle="Items you saved for later.">
+        <p class="user-muted">Items available on sale will be highlighted.</p>
+        <div class="user-wishlist-grid">
+          <article class="user-item-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Luxury watch item" loading="lazy">
+            <p class="cat">Watches</p>
+            <h3>Chronomaster Elite</h3>
+            <div class="user-item-row"><strong>$189</strong><button class="admin-outline-btn" type="button">Add to Cart</button></div>
+          </article>
+          <article class="user-item-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Classic car item" loading="lazy">
+            <p class="cat">Cars</p>
+            <h3>1967 Mustang Fastback</h3>
+            <div class="user-item-row"><strong>$79,000</strong><button class="admin-outline-btn" type="button">Bid Now</button></div>
+          </article>
+          <article class="user-item-card">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80" alt="Fine art item" loading="lazy">
+            <p class="cat">Art</p>
+            <h3>Abstract Canvas Set</h3>
+            <div class="user-item-row"><strong>$650</strong><button class="admin-outline-btn" type="button">Add to Cart</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="user-section" id="user-profile" data-title="Profile Settings" data-subtitle="Manage your personal details and security.">
+        <article class="user-panel">
+          <div class="user-profile-strength">
+            <div>
+              <h3>Profile Strength: <span>Advanced</span></h3>
+              <p class="user-muted">Complete remaining steps to secure your account and earn more points.</p>
+            </div>
+            <div class="user-circle">75%</div>
+          </div>
+        </article>
+
+        <div class="user-grid-2 profile-layout">
+          <article class="user-panel">
+            <h3>Personal Information</h3>
+            <form class="user-form-grid">
+              <label>First Name<input type="text" value="Alex"></label>
+              <label>Last Name<input type="text" value="Carter"></label>
+              <label class="full">Email Address<input type="email" value="alex.carter@example.com"></label>
+              <label class="full">Phone Number<input type="tel" value="+1 (555) 123-4567"></label>
+              <button class="btn btn-primary" type="button">Save Changes</button>
+            </form>
+          </article>
+          <article class="user-panel">
+            <h3>Security</h3>
+            <div class="user-stack-btns">
+              <button class="admin-outline-btn" type="button">Change Password</button>
+              <button class="admin-outline-btn" type="button">Enable 2FA</button>
+            </div>
+            <div class="user-session-box">
+              <h4>Active Sessions</h4>
+              <p>Windows PC - Chrome</p>
+              <span class="trend-up">Active now</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="user-section" id="user-payments" data-title="Payment Methods" data-subtitle="Securely manage your billing information.">
+        <div class="user-grid-2">
+          <article class="user-panel payment-card">
+            <div class="user-panel-head"><h3>VISA</h3><span class="user-chip">Default</span></div>
+            <p class="card-number">**** **** **** 4242</p>
+            <div class="payment-meta">
+              <span>Cardholder<br><strong>Alex Carter</strong></span>
+              <span>Expires<br><strong>08/28</strong></span>
+            </div>
+          </article>
+          <article class="user-panel add-card-panel">
+            <strong>+ Add New Payment Method</strong>
+            <p class="user-muted">Card, bank transfer, or wallet.</p>
+          </article>
+        </div>
+
+        <article class="user-panel">
+          <h3>Recent Transactions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Mar 05, 2026</td><td>Order #ORD-9055</td><td>$45.00</td><td><span class="tag-success">Success</span></td></tr>
+                <tr><td>Feb 28, 2026</td><td>Order #ORD-9021</td><td>$189.00</td><td><span class="tag-success">Success</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="user-section" id="user-addresses" data-title="Addresses" data-subtitle="Manage where your purchases get delivered.">
+        <div class="user-kpi-grid compact">
+          <article class="user-kpi-card"><h3>Saved Addresses</h3><p>2</p></article>
+          <article class="user-kpi-card"><h3>Default Region</h3><p class="ok">California, US</p></article>
+          <article class="user-kpi-card"><h3>Address Status</h3><p>Verified</p></article>
+        </div>
+
+        <div class="user-grid-2">
+          <article class="user-panel">
+            <h3>Shipping Volume by Zone</h3>
+            <svg class="line-chart" viewBox="0 0 820 300" role="img" aria-label="Shipping volume by zone">
+              <line x1="20" y1="255" x2="800" y2="255" class="axis-line"></line>
+              <line x1="20" y1="190" x2="800" y2="190" class="grid-line"></line>
+              <line x1="20" y1="125" x2="800" y2="125" class="grid-line"></line>
+              <line x1="20" y1="60" x2="800" y2="60" class="grid-line"></line>
+              <polyline points="20,210 220,90 410,150 600,182 800,220" class="actual-line"></polyline>
+              <circle cx="220" cy="90" r="8" class="actual-point"></circle>
+              <circle cx="410" cy="150" r="8" class="actual-point"></circle>
+              <circle cx="600" cy="182" r="8" class="actual-point"></circle>
+              <circle cx="800" cy="220" r="8" class="actual-point"></circle>
+            </svg>
+          </article>
+          <article class="user-panel">
+            <h3>Estimated Delivery</h3>
+            <ul class="user-delivery-list">
+              <li><span>Local (Inner State)</span><strong>1 Day</strong></li>
+              <li><span>Domestic</span><strong>3-4 Days</strong></li>
+              <li><span>International</span><strong>7-12 Days</strong></li>
+            </ul>
+            <p class="user-muted">Performance based on your primary region.</p>
+          </article>
+        </div>
+
+        <div class="user-grid-2">
+          <article class="user-panel">
+            <div class="user-panel-head"><h3>Home Address</h3><span class="user-chip">Default</span></div>
+            <p class="user-muted">123 Elite Avenue, Suite 400<br>Los Angeles, CA 90015<br>United States</p>
+            <div class="user-inline-actions">
+              <button class="admin-outline-btn" type="button">Edit</button>
+              <button class="admin-danger-btn" type="button">Delete</button>
+            </div>
+          </article>
+          <article class="user-panel add-card-panel">
+            <strong>+ Add New Address</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="user-section" id="user-loyalty" data-title="Elite Loyalty" data-subtitle="Your points and exclusive rewards.">
+        <article class="user-loyalty-hero user-panel">
+          <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=80" alt="Loyalty sports rewards banner" loading="lazy">
+          <div class="overlay">
+            <h3>Elite Club</h3>
+            <p>Earn points on every purchase and unlock exclusive benefits.</p>
+            <strong>4,250 PTS</strong>
+          </div>
+        </article>
+
+        <article class="user-panel">
+          <div class="user-progress-row"><span>Current: Gold</span><span>Next: Platinum</span></div>
+          <div class="user-progress"><i style="width:82%"></i></div>
+          <p class="user-muted">You need 750 more points to reach Platinum tier.</p>
+          <h3>Rewards Catalog</h3>
+          <div class="user-reward-grid">
+            <article class="user-reward-card"><strong>$20 Discount Code</strong><button class="btn btn-primary" type="button">Redeem 2,000 PTS</button></article>
+            <article class="user-reward-card"><strong>Elite Team Cap</strong><button class="btn btn-primary" type="button">Redeem 5,000 PTS</button></article>
+            <article class="user-reward-card"><strong>VIP Event Access</strong><button class="btn btn-outline" type="button">Waitlist Only</button></article>
+          </div>
+        </article>
+      </section>
+
+      <section class="user-section" id="user-help" data-title="Help Center" data-subtitle="We are here to help you quickly.">
+        <div class="user-grid-2 support-layout">
+          <article class="user-panel">
+            <h3>Send us a Message</h3>
+            <form class="user-support-form">
+              <label>Subject
+                <select>
+                  <option>Where is my order?</option>
+                  <option>Need help with payment</option>
+                  <option>Auction dispute</option>
+                </select>
+              </label>
+              <label>Message
+                <textarea placeholder="How can we help you today?"></textarea>
+              </label>
+              <button class="btn btn-primary" type="button">Submit Ticket</button>
+            </form>
+          </article>
+
+          <article class="user-panel">
+            <h3>Contact Options</h3>
+            <div class="user-contact-list">
+              <div><strong>Live Chat</strong><span>Available 24/7</span></div>
+              <div><strong>Phone Support</strong><span>+1-800-BIDORA</span></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="user-panel">
+          <h3>Frequently Asked Questions</h3>
+          <div class="user-faq-list">
+            <div><h4>How long does shipping take?</h4><p class="user-muted">Standard shipping takes 3-5 business days. Express options depend on your location.</p></div>
+            <div><h4>What is your return policy?</h4><p class="user-muted">Returns are accepted within 30 days for unused items in original condition.</p></div>
+            <div><h4>Do you ship internationally?</h4><p class="user-muted">Yes, we ship worldwide. Delivery windows and charges vary by destination.</p></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

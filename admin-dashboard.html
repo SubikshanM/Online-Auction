@@ -6,114 +6,372 @@
   <title>Bidora | Admin Dashboard</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="logo" href="index.html" aria-label="Bidora home">
+<body class="admin-shell-page">
+  <div class="admin-app">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html" aria-label="Bidora home">
         <img src="assets/img/bidora-logo.svg" alt="Bidora logo">
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav">
-        <ul class="nav-list">
-          <li class="nav-item-dropdown">
-            <button class="nav-parent" type="button">Home <span class="caret">▾</span></button>
-            <ul class="dropdown-menu">
-              <li><a href="index.html">Home 1</a></li>
-              <li><a href="home2.html">Home 2</a></li>
-            </ul>
-          </li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li class="nav-item-dropdown">
-            <button class="nav-parent" type="button">Dashboard <span class="caret">▾</span></button>
-            <ul class="dropdown-menu">
-              <li><a href="user-dashboard.html">User Dashboard</a></li>
-              <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
-            </ul>
-          </li>
-        </ul>
+
+      <nav class="admin-side-nav" aria-label="Admin sections">
+        <p class="admin-nav-label">Core Management</p>
+        <button class="admin-nav-link active" type="button" data-target="admin-overview">Dashboard</button>
+        <button class="admin-nav-link" type="button" data-target="admin-inventory">Inventory</button>
+        <button class="admin-nav-link" type="button" data-target="admin-orders">Orders</button>
+        <button class="admin-nav-link" type="button" data-target="admin-customers">Customers</button>
+
+        <p class="admin-nav-label">Insights & Config</p>
+        <button class="admin-nav-link" type="button" data-target="admin-analytics">Analytics</button>
+        <button class="admin-nav-link" type="button" data-target="admin-support">Support Tickets</button>
+        <button class="admin-nav-link" type="button" data-target="admin-settings">Settings</button>
+        <a class="admin-nav-link admin-nav-logout" href="index.html">Logout</a>
       </nav>
-      <div class="header-tools">
-        <a class="nav-login-btn" href="login.html">Login</a>
-        <button id="dir-toggle" class="dir-toggle-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="dashboard-shell container" style="padding-top: 1rem;">
-    <aside class="dashboard-nav card" style="color: #fff;">
-      <h3>Admin Panel</h3>
-      <a class="active" href="admin-dashboard.html">Overview</a>
-      <a href="#">Manage Listings</a>
-      <a href="#">Users</a>
-      <a href="#">Disputes</a>
-      <a href="#">Payments</a>
-      <a href="dashboard.html">Switch Dashboard</a>
-    </aside>
-
-    <section class="dashboard-main">
-      <h1>Admin Dashboard</h1>
-      <div class="grid-4">
-        <article class="dashboard-card">
-          <h3>Total Listings</h3>
-          <p class="price">1,248</p>
-        </article>
-        <article class="dashboard-card">
-          <h3>Live Auctions</h3>
-          <p class="price">312</p>
-        </article>
-        <article class="dashboard-card">
-          <h3>Pending Reviews</h3>
-          <p class="price">37</p>
-        </article>
-        <article class="dashboard-card">
-          <h3>Flagged Users</h3>
-          <p class="price">9</p>
-        </article>
-      </div>
-
-      <div class="dashboard-card" style="margin-top: 1rem;">
-        <h3>Moderation Queue</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Listing</th>
-                <th>Seller</th>
-                <th>Issue</th>
-                <th>Priority</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Classic Sedan 1972</td>
-                <td>vintagegarage</td>
-                <td>Ownership proof pending</td>
-                <td><span class="tag-warning">Medium</span></td>
-              </tr>
-              <tr>
-                <td>Gold Coin Lot</td>
-                <td>collectorstreet</td>
-                <td>Pricing anomaly detected</td>
-                <td><span class="tag-danger">High</span></td>
-              </tr>
-              <tr>
-                <td>Signed Memorabilia</td>
-                <td>authshop</td>
-                <td>Image rights confirmation</td>
-                <td><span class="tag-info">Low</span></td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="admin-sidebar-bottom">
+        <div class="admin-side-tools">
+          <button id="theme-toggle" class="admin-icon-btn" type="button" aria-label="Toggle dark and light theme" title="Switch theme">◐</button>
+          <button id="dir-toggle" class="admin-icon-btn" type="button" aria-label="Toggle language direction" title="Switch to RTL">🌐</button>
         </div>
       </div>
-    </section>
-  </main>
+    </aside>
+
+    <main class="admin-content">
+      <header class="admin-topbar">
+        <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-label="Toggle admin sidebar" aria-controls="admin-sidebar" aria-expanded="false">☰</button>
+        <div>
+          <h1 id="admin-section-title">Auction Dashboard</h1>
+          <p id="admin-section-subtitle">Platform health, active listings, and moderation status.</p>
+        </div>
+        <span class="admin-avatar" aria-hidden="true">AD</span>
+      </header>
+
+      <section class="admin-section active" id="admin-overview" data-title="Auction Dashboard" data-subtitle="Platform health, active listings, and moderation status.">
+        <div class="admin-kpi-grid">
+          <article class="admin-kpi-card">
+            <h3>Active Listings</h3>
+            <p>2,847</p>
+            <span class="trend-up">+ 18% vs last month</span>
+          </article>
+          <article class="admin-kpi-card">
+            <h3>Live Auctions</h3>
+            <p>342</p>
+            <span class="trend-up">+ 24% this week</span>
+          </article>
+          <article class="admin-kpi-card">
+            <h3>Pending Moderation</h3>
+            <p>28</p>
+            <span>12 flagged for review</span>
+          </article>
+          <article class="admin-kpi-card">
+            <h3>Platform GMV</h3>
+            <p>$487,230</p>
+            <span>This month to date</span>
+          </article>
+        </div>
+
+        <article class="admin-panel admin-chart-panel">
+          <div class="admin-chart-head">
+            <h3>Weekly Auction Activity</h3>
+            <div class="admin-chart-legend">
+              <span><i class="legend-dot actual"></i>Listings Created</span>
+              <span><i class="legend-dot forecast"></i>Auctions Closed</span>
+            </div>
+          </div>
+          <svg class="line-chart" viewBox="0 0 820 300" role="img" aria-label="Auction activity line chart">
+            <defs>
+              <linearGradient id="lineFill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="rgba(46,196,255,0.28)" />
+                <stop offset="100%" stop-color="rgba(46,196,255,0.03)" />
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="255" x2="800" y2="255" class="axis-line"></line>
+            <line x1="20" y1="190" x2="800" y2="190" class="grid-line"></line>
+            <line x1="20" y1="125" x2="800" y2="125" class="grid-line"></line>
+            <line x1="20" y1="60" x2="800" y2="60" class="grid-line"></line>
+            <polyline points="20,210 150,170 280,185 410,145 540,160 670,125 800,95" class="forecast-line"></polyline>
+            <polygon points="20,255 20,230 150,180 280,150 410,120 540,100 670,70 800,50 800,255" class="actual-area"></polygon>
+            <polyline points="20,230 150,180 280,150 410,120 540,100 670,70 800,50" class="actual-line"></polyline>
+            <circle cx="150" cy="180" r="4" class="actual-point"></circle>
+            <circle cx="280" cy="150" r="4" class="actual-point"></circle>
+            <circle cx="410" cy="120" r="4" class="actual-point"></circle>
+            <circle cx="540" cy="100" r="4" class="actual-point"></circle>
+            <circle cx="670" cy="70" r="4" class="actual-point"></circle>
+            <circle cx="800" cy="50" r="5" class="actual-point"></circle>
+          </svg>
+        </article>
+      </section>
+
+      <section class="admin-section" id="admin-inventory" data-title="Listings" data-subtitle="Manage auctions, categories, and seller inventory.">
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <h3>Active Listings by Category</h3>
+            <button class="admin-outline-btn" type="button">+ Feature Listing</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Seller</th>
+                  <th>Active Auctions</th>
+                  <th>Avg. Price Range</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Luxury Watches</td>
+                  <td>Chronos Gallery</td>
+                  <td>18 listings</td>
+                  <td>$2,500 - $45,000</td>
+                  <td><span class="tag-success">Active</span></td>
+                  <td><button class="admin-mini-btn" type="button">Review</button></td>
+                </tr>
+                <tr>
+                  <td>Vintage Automobiles</td>
+                  <td>Classic Motors Inc</td>
+                  <td>3 listings</td>
+                  <td>$18,000 - $95,000</td>
+                  <td><span class="tag-success">Active</span></td>
+                  <td><button class="admin-mini-btn" type="button">Review</button></td>
+                </tr>
+                <tr>
+                  <td>Fine Art</td>
+                  <td>Gallery Premium</td>
+                  <td>12 listings</td>
+                  <td>$500 - $25,000</td>
+                  <td><span class="tag-danger">Flagged</span></td>
+                  <td><button class="admin-mini-btn" type="button">Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="admin-section" id="admin-orders" data-title="Orders" data-subtitle="Manage completed auctions, payments, and fulfillment.">
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <h3>Order Management</h3>
+            <div class="admin-tab-chips">
+              <span class="chip active">All</span>
+              <span class="chip">Paid</span>
+              <span class="chip">Pending Payment</span>
+              <span class="chip">Shipped</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Auction ID</th>
+                  <th>Item</th>
+                  <th>Seller</th>
+                  <th>Winner</th>
+                  <th>Final Bid</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#AUC-2847</td>
+                  <td>1963 Jaguar E-Type</td>
+                  <td>Classic Motors</td>
+                  <td>James Wilson</td>
+                  <td>$87,500</td>
+                  <td><span class="tag-warning">Pending Payment</span></td>
+                  <td><button class="admin-mini-btn" type="button">Details</button></td>
+                </tr>
+                <tr>
+                  <td>#AUC-2846</td>
+                  <td>Rolex Submariner 1970</td>
+                  <td>Chronos Gallery</td>
+                  <td>Sarah Chen</td>
+                  <td>$12,300</td>
+                  <td><span class="tag-success">Paid & Shipped</span></td>
+                  <td><button class="admin-mini-btn" type="button">Details</button></td>
+                </tr>
+                <tr>
+                  <td>#AUC-2845</td>
+                  <td>Original Abstract Canvas</td>
+                  <td>Gallery Premium</td>
+                  <td>Michael Roberts</td>
+                  <td>$4,800</td>
+                  <td><span class="tag-success">Paid & Shipped</span></td>
+                  <td><button class="admin-mini-btn" type="button">Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="admin-section" id="admin-customers" data-title="Sellers" data-subtitle="Top sellers, ratings, and seller metrics.">
+        <div class="admin-two-col">
+          <article class="admin-panel">
+            <div class="admin-panel-head">
+              <h3>Seller Directory</h3>
+              <input class="admin-search" type="search" placeholder="Search sellers..." aria-label="Search sellers">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Seller Name</th>
+                    <th>Rating</th>
+                    <th>Active Listings</th>
+                    <th>Total Sales</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Chronos Gallery</td>
+                    <td><span class="tag-success">4.9/5 ⭐</span></td>
+                    <td>28</td>
+                    <td>$187,450</td>
+                    <td><button class="admin-mini-btn" type="button">Profile</button></td>
+                  </tr>
+                  <tr>
+                    <td>Classic Motors Inc</td>
+                    <td><span class="tag-success">4.7/5 ⭐</span></td>
+                    <td>8</td>
+                    <td>$524,200</td>
+                    <td><button class="admin-mini-btn" type="button">Profile</button></td>
+                  </tr>
+                  <tr>
+                    <td>Gallery Premium</td>
+                    <td><span class="tag-warning">3.8/5 ⭐</span></td>
+                    <td>15</td>
+                    <td>$92,300</td>
+                    <td><button class="admin-mini-btn" type="button">Profile</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="admin-panel">
+            <h3>Seller by Region</h3>
+            <div class="hotspot-list">
+              <div class="hotspot-row"><span>North America</span><strong>58%</strong><div class="progress"><i style="width:58%"></i></div></div>
+              <div class="hotspot-row"><span>Europe</span><strong>22%</strong><div class="progress"><i style="width:22%"></i></div></div>
+              <div class="hotspot-row"><span>Asia Pacific</span><strong>15%</strong><div class="progress"><i style="width:15%"></i></div></div>
+              <div class="hotspot-row"><span>Other</span><strong>5%</strong><div class="progress"><i style="width:5%"></i></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-analytics" data-title="Analytics" data-subtitle="Auction performance and platform engagement metrics.">
+        <div class="admin-two-col">
+          <article class="admin-panel">
+            <h3>Listings by Category</h3>
+            <div class="bar-chart" role="img" aria-label="Listings by category bar chart">
+              <div class="bar-col"><i style="height:68%"></i><span>Watches<br>42%</span></div>
+              <div class="bar-col"><i style="height:52%"></i><span>Automobiles<br>28%</span></div>
+              <div class="bar-col"><i style="height:38%"></i><span>Fine Art<br>18%</span></div>
+              <div class="bar-col"><i style="height:22%"></i><span>Memorabilia<br>12%</span></div>
+            </div>
+          </article>
+          <article class="admin-panel">
+            <h3>Auction Performance</h3>
+            <div class="conversion-list">
+              <div class="conversion-row"><span>Bid Success Rate</span><strong>62.4%</strong><div class="progress"><i style="width:62.4%"></i></div></div>
+              <div class="conversion-row"><span>Avg. Bids per Item</span><strong>7.8</strong><div class="progress"><i style="width:39%"></i></div></div>
+              <div class="conversion-row"><span>Payment Completion</span><strong>94.2%</strong><div class="progress"><i style="width:94.2%"></i></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-support" data-title="Support Tickets" data-subtitle="Buyer and seller issues requiring admin action.">
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <h3>Open Tickets</h3>
+            <div class="admin-tab-chips">
+              <span class="chip active">All</span>
+              <span class="chip">Urgent</span>
+              <span class="chip">Buyer</span>
+              <span class="chip">Seller</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>User</th>
+                  <th>Issue</th>
+                  <th>Created</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#SUP-219</td>
+                  <td>Nina Harper</td>
+                  <td>Dispute on winning bid payment</td>
+                  <td>Mar 23, 2026</td>
+                  <td><span class="tag-danger">High</span></td>
+                  <td><span class="tag-warning">Open</span></td>
+                  <td><button class="admin-mini-btn" type="button">Resolve</button></td>
+                </tr>
+                <tr>
+                  <td>#SUP-214</td>
+                  <td>Classic Motors Inc</td>
+                  <td>Listing approval delay</td>
+                  <td>Mar 22, 2026</td>
+                  <td><span class="tag-info">Medium</span></td>
+                  <td><span class="tag-warning">Open</span></td>
+                  <td><button class="admin-mini-btn" type="button">Resolve</button></td>
+                </tr>
+                <tr>
+                  <td>#SUP-203</td>
+                  <td>Marcus Hale</td>
+                  <td>Refund request after item mismatch</td>
+                  <td>Mar 20, 2026</td>
+                  <td><span class="tag-info">Medium</span></td>
+                  <td><span class="tag-success">In Progress</span></td>
+                  <td><button class="admin-mini-btn" type="button">Resolve</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="admin-section" id="admin-settings" data-title="Settings" data-subtitle="Platform configuration, policies, and admin tools.">
+        <div class="admin-two-col">
+          <article class="admin-panel">
+            <h3>Platform Settings</h3>
+            <form class="admin-settings-form">
+              <label>Platform Name<input type="text" value="Bidora Auctions"></label>
+              <label>Admin Email<input type="email" value="admin@bidora.com"></label>
+              <div class="admin-form-split">
+                <label>Currency<select><option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option></select></label>
+                <label>Auction Duration<select><option>7 days</option><option>14 days</option><option>30 days</option></select></label>
+              </div>
+              <button class="btn btn-primary" type="button">Save Settings</button>
+            </form>
+          </article>
+          <article class="admin-panel">
+            <h3>Admin Actions</h3>
+            <div class="admin-quick-actions">
+              <button class="admin-outline-btn" type="button">Review Flagged Listings</button>
+              <button class="admin-outline-btn" type="button">Send Platform Notice</button>
+              <button class="admin-outline-btn" type="button">Export Monthly Report</button>
+              <button class="admin-danger-btn" type="button">Suspend Seller Account</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
